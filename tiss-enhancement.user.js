@@ -41,11 +41,11 @@ locale = locale ? locale[1] : "de";
 if (page == "course/educationDetails" || page == "course/courseDetails") {
   var header = document.getElementById("subHeader").innerText;
 
-  var heading = document.getElementById("contentInner").getElementsByTagName("h1")[0].innerText;
+  var heading = document.getElementById("content").getElementsByTagName("h1")[0].innerText;
   var lvaTitle = /^\s*[A-Z0-9\.]{7} (.*)$/gm.exec(heading)[1];
   var tissID = /^\s*([A-Z0-9.]{7})\s+(.*)$/gm.exec(heading)[1].replace(".", "");
 
-  var ul = document.getElementById("contentInner").getElementsByClassName("bulletList")[0];
+  var ul = document.getElementById("content").getElementsByClassName("bulletList")[0];
   var li = document.createElement("li");
   li.innerHTML = '<a href="' + vowi_link(tissID) + '" target="_blank">' + (locale == "de" ? "Zum" : "To") + ' VoWi</a>';
   ul.appendChild(li);
